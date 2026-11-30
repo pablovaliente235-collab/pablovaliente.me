@@ -338,17 +338,53 @@
     </div>
   </div>
 
-  <!-- COLOR GRADING — hidden until Rec709 vs Graded frames are available.
-       To enable: remove style="display:none" and add .grade-slide blocks inside #gradeTrack
-       (each with .grade-frames > .grade-frame pairs: <img> + <span class="grade-frame-label">Rec709 / Graded</span>),
-       plus one .grade-dot button per slide (see esparadis.html / bellamar.html for markup).
-       Frames go in assets/projects/project-6/Frames/ (frame-02.webp, ...). -->
-  <section class="grading-section" style="display:none">
+  <!-- COLOR GRADING -->
+  <section class="grading-section">
     <p class="section-label" data-es="Etalonaje">Color Grading</p>
     <div class="grade-slider" id="gradeSlider">
       <div class="grade-slider-wrap">
         <div class="grade-track" id="gradeTrack">
-          <!-- grade slides go here -->
+        <div class="grade-slide">
+          <div class="grade-frames">
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-10.webp" alt="Before 1" data-es-alt="Antes 1" loading="lazy"/>
+              <span class="grade-frame-label">Log</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-12.webp" alt="After 1" data-es-alt="Después 1" loading="lazy"/>
+              <span class="grade-frame-label" data-es="Etalonado">Graded</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-11.webp" alt="Before 2" data-es-alt="Antes 2" loading="lazy"/>
+              <span class="grade-frame-label">Log</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-13.webp" alt="After 2" data-es-alt="Después 2" loading="lazy"/>
+              <span class="grade-frame-label" data-es="Etalonado">Graded</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grade-slide">
+          <div class="grade-frames">
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-14.webp" alt="Before 3" data-es-alt="Antes 3" loading="lazy"/>
+              <span class="grade-frame-label">Log</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-16.webp" alt="After 3" data-es-alt="Después 3" loading="lazy"/>
+              <span class="grade-frame-label" data-es="Etalonado">Graded</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-15.webp" alt="Before 4" data-es-alt="Antes 4" loading="lazy"/>
+              <span class="grade-frame-label">Log</span>
+            </div>
+            <div class="grade-frame">
+              <img src="assets/projects/project-6/Frames/frame-17.webp" alt="After 4" data-es-alt="Después 4" loading="lazy"/>
+              <span class="grade-frame-label" data-es="Etalonado">Graded</span>
+            </div>
+          </div>
+        </div>
         </div>
       </div><!-- /grade-slider-wrap -->
       <div class="grade-nav-bar">
@@ -361,7 +397,8 @@
           </button>
         </div>
         <div class="grade-dots">
-          <!-- <button class="grade-dot is-active" data-idx="0" aria-label="Slide 1"></button> -->
+          <button class="grade-dot is-active" data-idx="0" aria-label="Slide 1"></button>
+          <button class="grade-dot" data-idx="1" aria-label="Slide 2"></button>
         </div>
       </div>
     </div>
