@@ -143,6 +143,7 @@
 
     /* THE SERIES */
     .series-section { scroll-snap-align: start; min-height: 100vh; background: #F2F0EF; padding: 96px 60px 80px; display: flex; flex-direction: column; justify-content: center; }
+    @media (min-width: 769px) { .series-section { height: 100vh; min-height: 0; overflow: hidden; justify-content: flex-start; padding-bottom: 0; } .series-grid { flex: 1; min-height: 0; overflow-y: auto; align-content: start; padding-bottom: 56px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); } .series-grid::-webkit-scrollbar { display: none; } }
     .series-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
     .series-card { display: block; width: 100%; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; color: #282828; font: inherit; }
     .series-thumb { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: #0C0C0B; }
@@ -384,21 +385,21 @@
         </button>
       </li>
       <li>
-        <button type="button" class="series-card" data-vimeo="1251691756" data-title="Woodside" aria-label="Play episode 05: Woodside" data-es-aria="Reproducir episodio 05: Woodside">
-          <span class="series-thumb"><img src="assets/projects/project-8/Frames/ep-05.webp" alt="Woodside" loading="lazy" decoding="async" width="1920" height="1080"/><svg class="series-play" width="22" height="26" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M2 2l30 18L2 38V2z" fill="currentColor"/></svg></span>
-          <span class="series-meta"><span class="series-num" data-es="Episodio 05">Episode 05</span><span class="series-title">Woodside</span></span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="series-card" data-vimeo="1251698365" data-title="Flora" aria-label="Play episode 06: Flora" data-es-aria="Reproducir episodio 06: Flora">
+        <button type="button" class="series-card" data-vimeo="1251698365" data-title="Flora" aria-label="Play episode 05: Flora" data-es-aria="Reproducir episodio 05: Flora">
           <span class="series-thumb"><img src="assets/projects/project-8/Frames/ep-06.webp" alt="Flora" loading="lazy" decoding="async" width="1920" height="1080"/><svg class="series-play" width="22" height="26" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M2 2l30 18L2 38V2z" fill="currentColor"/></svg></span>
-          <span class="series-meta"><span class="series-num" data-es="Episodio 06">Episode 06</span><span class="series-title">Flora</span></span>
+          <span class="series-meta"><span class="series-num" data-es="Episodio 05">Episode 05</span><span class="series-title">Flora</span></span>
         </button>
       </li>
       <li>
-        <button type="button" class="series-card" data-vimeo="1251703367" data-title="Georges Ranch" aria-label="Play episode 07: Georges Ranch" data-es-aria="Reproducir episodio 07: Georges Ranch">
+        <button type="button" class="series-card" data-vimeo="1251703367" data-title="Georges Ranch" aria-label="Play episode 06: Georges Ranch" data-es-aria="Reproducir episodio 06: Georges Ranch">
           <span class="series-thumb"><img src="assets/projects/project-8/Frames/ep-07.webp" alt="Georges Ranch" loading="lazy" decoding="async" width="1920" height="1080"/><svg class="series-play" width="22" height="26" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M2 2l30 18L2 38V2z" fill="currentColor"/></svg></span>
-          <span class="series-meta"><span class="series-num" data-es="Episodio 07">Episode 07</span><span class="series-title">Georges Ranch</span></span>
+          <span class="series-meta"><span class="series-num" data-es="Episodio 06">Episode 06</span><span class="series-title">Georges Ranch</span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="series-card" data-vimeo="1251691756" data-title="Woodside" aria-label="Play episode 07: Woodside" data-es-aria="Reproducir episodio 07: Woodside">
+          <span class="series-thumb"><img src="assets/projects/project-8/Frames/ep-05.webp" alt="Woodside" loading="lazy" decoding="async" width="1920" height="1080"/><svg class="series-play" width="22" height="26" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M2 2l30 18L2 38V2z" fill="currentColor"/></svg></span>
+          <span class="series-meta"><span class="series-num" data-es="Episodio 07">Episode 07</span><span class="series-title">Woodside</span></span>
         </button>
       </li>
     </ul>
