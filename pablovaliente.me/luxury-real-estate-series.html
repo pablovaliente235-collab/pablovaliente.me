@@ -142,9 +142,17 @@
 
 
     /* THE SERIES */
-    .series-section { scroll-snap-align: start; min-height: 100vh; background: #F2F0EF; padding: 96px 60px 80px; display: flex; flex-direction: column; justify-content: center; }
-    @media (min-width: 769px) { .series-section { height: 100vh; min-height: 0; overflow: hidden; justify-content: flex-start; padding-bottom: 0; } .series-grid { flex: 1; min-height: 0; overflow-y: auto; align-content: start; padding-bottom: 56px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); } .series-grid::-webkit-scrollbar { display: none; } }
-    .series-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
+    .series-section { scroll-snap-align: start; min-height: 100vh; background: #F2F0EF; padding: 96px 60px 48px; display: flex; flex-direction: column; justify-content: center; }
+    .series-wrap { overflow: hidden; width: 100%; }
+    .series-grid { list-style: none; display: grid; grid-template-columns: repeat(4, calc((100% - 40px) / 3)); gap: 32px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+    .series-grid::-webkit-scrollbar { display: none; }
+    .series-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+    .series-grid > li { scroll-snap-align: start; min-width: 0; }
+    .series-nav-bar { display: flex; align-items: center; margin-top: 20px; }
+    .series-nav-arrows { display: flex; gap: 0; }
+    .series-nav { background: none; border: none; cursor: pointer; color: rgba(40,40,40,0.28); width: 40px; height: 36px; display: flex; align-items: center; justify-content: center; transition: color 0.2s, opacity 0.2s; padding: 0; }
+    .series-nav:hover:not(:disabled), .series-nav:focus-visible { color: #282828; }
+    .series-nav:disabled { opacity: 0.4; cursor: default; }
     .series-card { display: block; width: 100%; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; color: #282828; font: inherit; }
     .series-thumb { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: #0C0C0B; }
     .series-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.3s; }
@@ -155,8 +163,8 @@
     .series-meta { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; }
     .series-num { font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.4; flex-shrink: 0; }
     .series-title { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
-    @media (min-width: 769px) and (max-width: 1024px) { .series-section { padding: 96px 40px 64px; } .series-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 768px) { .series-section { padding: 88px 24px 56px; } .series-grid { grid-template-columns: 1fr; gap: 28px; } .series-title { font-size: 17px; } }
+    @media (min-width: 769px) and (max-width: 1024px) { .series-section { padding: 96px 40px 48px; } .series-grid { grid-template-columns: repeat(4, calc((100% - 20px) / 2)); } }
+    @media (max-width: 768px) { .series-section { padding: 88px 24px 40px; } .series-grid { display: flex; gap: 20px; } .series-grid > li { flex: 0 0 100%; } .series-title { font-size: 17px; } }
     @media (prefers-reduced-motion: reduce) { .series-thumb img, .series-play { transition: none; } }
 
     /* ── MORE PROJECTS (inside last-section) ── */
@@ -359,7 +367,8 @@
 
   <section class="series-section" id="series" aria-labelledby="series-label">
     <p class="section-label" id="series-label" data-es="La serie">The Series</p>
-    <ul class="series-grid" role="list">
+    <div class="series-wrap">
+    <ul class="series-grid" id="seriesTrack" role="list">
       <li>
         <button type="button" class="series-card" data-vimeo="1251665622" data-title="Haby Hill" aria-label="Play episode 01: Haby Hill" data-es-aria="Reproducir episodio 01: Haby Hill">
           <span class="series-thumb"><img src="assets/projects/project-8/Frames/ep-01.webp" alt="Haby Hill" loading="eager" decoding="async" width="1920" height="1080"/><svg class="series-play" width="22" height="26" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M2 2l30 18L2 38V2z" fill="currentColor"/></svg></span>
@@ -403,6 +412,13 @@
         </button>
       </li>
     </ul>
+    </div><!-- /series-wrap -->
+    <div class="series-nav-bar">
+      <div class="series-nav-arrows">
+        <button type="button" class="series-nav" id="seriesPrev" aria-label="Previous" data-es-aria="Anterior"><svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M9 1L1 9l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="series-nav" id="seriesNext" aria-label="Next" data-es-aria="Siguiente"><svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M1 1l8 8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- COLOR GRADING — hidden until Rec709 vs Graded frames are available.
@@ -562,6 +578,30 @@
     document.querySelectorAll('.series-card').forEach(card => {
       card.addEventListener('click', () => openVideo(card.dataset.vimeo, card.dataset.title));
     });
+
+    // Series slider (horizontal, scroll-snap)
+    (function() {
+      var track = document.getElementById('seriesTrack'); if (!track) return;
+      var prev = document.getElementById('seriesPrev'), next = document.getElementById('seriesNext');
+      var cards = track.children;
+      function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+      function build() { update(); }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+        prev.disabled = x <= 2; next.disabled = x >= max - 2;
+      }
+      prev.addEventListener('click', function() { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function() { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', build);
+      // drag to scroll (mouse)
+      var down = false, moved = false, sx = 0, sl = 0;
+      track.addEventListener('mousedown', function(e) { down = true; moved = false; sx = e.pageX; sl = track.scrollLeft; });
+      window.addEventListener('mousemove', function(e) { if (!down) return; var dx = e.pageX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); } if (moved) track.scrollLeft = sl - dx; });
+      window.addEventListener('mouseup', function() { if (!down) return; down = false; track.classList.remove('is-dragging'); });
+      track.addEventListener('click', function(e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      build();
+    })();
     function closeModal() {
       modal.classList.remove('is-open'); modalIframe.src = ''; document.body.style.overflow = '';
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
