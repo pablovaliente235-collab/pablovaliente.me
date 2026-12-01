@@ -63,6 +63,7 @@
     '/contact': ['Contact', 'Contacto'],
     '/start-a-project': ['Start a project', 'Empezar un proyecto'],
     '/bellamar': ['Bellamar Hotel', 'Bellamar Hotel'],
+    '/luxury-real-estate-series': ['Luxury Real Estate', 'Luxury Real Estate'],
     '/members-club-championship': ['Members Club Championship', 'Members Club Championship'],
     '/marvell': ['Marvell Club', 'Marvell Club'],
     '/ordinary': ['The Ordinary', 'The Ordinary'],
@@ -85,7 +86,7 @@
   function kickerFor(p) {
     if (/^\/(architecture|hospitality)/.test(p)) return KICK.photo;
     if (/^\/(services|es\/servicios)/.test(p)) return KICK.svc;
-    if (/^\/(bellamar|members-club-championship|marvell|ordinary|esparadis|perdido-en-una-perdiz|zufaellige-begegnung)$/.test(p)) return KICK.film;
+    if (/^\/(bellamar|luxury-real-estate-series|members-club-championship|marvell|ordinary|esparadis|perdido-en-una-perdiz|zufaellige-begegnung)$/.test(p)) return KICK.film;
     return null;
   }
   function labelForUrl(u, lang) {

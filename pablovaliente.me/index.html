@@ -505,6 +505,7 @@ footer a[href^="mailto:"] { text-transform: none; letter-spacing: 0; }
   .mh-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .mh-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.28), transparent 38%); pointer-events: none; }
   .mh-meta { display: block; padding: 16px 2px 0; }
+  .mh-sub { display: block; font-size: 14px; font-weight: 400; letter-spacing: -0.01em; opacity: 0.55; margin-top: 6px; }
   .mh-cat { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; margin-bottom: 9px; }
   .mh-title { display: block; font-size: clamp(25px, 7.6vw, 34px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; }
   /* services */
@@ -667,6 +668,10 @@ footer a[href^="mailto:"] { text-transform: none; letter-spacing: 0; }
     <img src="assets/projects/project-2/Frames/frame-06.webp" alt="" loading="lazy"/>
     <div class="bg-overlay"></div>
   </div>
+  <div class="bg-layer" id="bg-9">
+    <img src="assets/projects/project-8/Frames/frame-01.webp" alt="" loading="lazy"/>
+    <div class="bg-overlay"></div>
+  </div>
 </div>
 
 <!-- Header -->
@@ -723,14 +728,6 @@ footer a[href^="mailto:"] { text-transform: none; letter-spacing: 0; }
       </a>
     </li>
     <li>
-      <a class="project-item" href="marvell.html" data-bg="bg-1">
-        <div class="project-text">
-        <span class="project-title">Marvell Club</span>
-        <span class="project-category" data-es="Producción para hostelería">Hospitality Brand Production</span>
-        </div>
-      </a>
-    </li>
-    <li>
       <a class="project-item" href="ordinary.html" data-bg="bg-2">
         <div class="project-text">
         <span class="project-title">The Ordinary</span>
@@ -743,6 +740,22 @@ footer a[href^="mailto:"] { text-transform: none; letter-spacing: 0; }
         <div class="project-text">
         <span class="project-title">Perdido en una perdiz</span>
         <span class="project-category" data-es="Edición y etalonaje">Editing &amp; Color Grading</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="project-item" href="luxury-real-estate-series.html" data-bg="bg-9">
+        <div class="project-text">
+        <span class="project-title">Luxury Real Estate</span>
+        <span class="project-category" data-es="Inmobiliaria · Postproducción">Real Estate · Post-Production</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="project-item" href="marvell.html" data-bg="bg-1">
+        <div class="project-text">
+        <span class="project-title">Marvell Club</span>
+        <span class="project-category" data-es="Producción para hostelería">Hospitality Brand Production</span>
         </div>
       </a>
     </li>
@@ -911,15 +924,16 @@ document.querySelectorAll('.footer-year').forEach(function(el) {
   <section class="mh-sec" id="mh-film" aria-labelledby="mh-film-h">
     <div class="mh-head">
       <h2 class="mh-h kin" id="mh-film-h" data-k-en="Film" data-k-es="Film">Film</h2>
-      <div class="mh-count" aria-hidden="true"><span><b class="mh-cur">01</b> / <span class="mh-tot">07</span></span><div class="mh-bar"><i></i></div></div>
+      <div class="mh-count" aria-hidden="true"><span><b class="mh-cur">01</b> / <span class="mh-tot">08</span></span><div class="mh-bar"><i></i></div></div>
     </div>
     <div class="mh-track" role="region" tabindex="0" aria-label="Film projects" data-es-aria="Proyectos de cine y vídeo">
       <ul class="mh-list" role="list">
-        <li><a class="mh-card is-active" href="bellamar.html"><span class="mh-img"><img src="assets/projects/project-1/Frames/frame-01.webp" alt="Bellamar Hotel Beach &amp; Spa" fetchpriority="high" style="object-position:40% 50%" loading="eager" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Producción para hostelería">Hospitality Brand Production</span><span class="mh-title kin" data-k-en="Bellamar Hotel Beach &amp; Spa">Bellamar Hotel Beach &amp; Spa</span></span></a></li>
-        <li><a class="mh-card" href="members-club-championship.html"><span class="mh-img"><img src="assets/projects/project-6/Frames/frame-01.webp" alt="Members Club Championship" fetchpriority="high" style="object-position:50% 50%" loading="eager" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Publicidad">Commercial</span><span class="mh-title kin" data-k-en="Members Club Championship">Members Club Championship</span></span></a></li>
-        <li><a class="mh-card" href="marvell.html"><span class="mh-img"><img src="assets/projects/project-2/Frames/frame-01.webp" alt="Marvell Club Hotel &amp; Apartments" style="object-position:40% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Producción para hostelería">Hospitality Brand Production</span><span class="mh-title kin" data-k-en="Marvell Club Hotel &amp; Apartments">Marvell Club Hotel &amp; Apartments</span></span></a></li>
+        <li><a class="mh-card is-active" href="bellamar.html"><span class="mh-img"><img fetchpriority="high" src="assets/projects/project-1/Frames/frame-01.webp" alt="Bellamar Hotel Beach &amp; Spa" style="object-position:40% 50%" loading="eager" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Producción para hostelería">Hospitality Brand Production</span><span class="mh-title kin" data-k-en="Bellamar Hotel Beach &amp; Spa">Bellamar Hotel Beach &amp; Spa</span></span></a></li>
+        <li><a class="mh-card" href="members-club-championship.html"><span class="mh-img"><img fetchpriority="high" src="assets/projects/project-6/Frames/frame-01.webp" alt="Members Club Championship" style="object-position:50% 50%" loading="eager" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Publicidad">Commercial</span><span class="mh-title kin" data-k-en="Members Club Championship">Members Club Championship</span></span></a></li>
         <li><a class="mh-card" href="ordinary.html"><span class="mh-img"><img src="assets/projects/project-3/Frames/frame-01.webp" alt="The Ordinary" style="object-position:58% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Edición y etalonaje">Editing &amp; Color Grading</span><span class="mh-title kin" data-k-en="The Ordinary">The Ordinary</span></span></a></li>
         <li><a class="mh-card" href="perdido-en-una-perdiz.html"><span class="mh-img"><img src="assets/projects/project-5/Frames/frame-01.webp" alt="Perdido en una perdiz" style="object-position:100% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Edición y etalonaje">Editing &amp; Color Grading</span><span class="mh-title kin" data-k-en="Perdido en una perdiz">Perdido en una perdiz</span></span></a></li>
+        <li><a class="mh-card" href="luxury-real-estate-series.html"><span class="mh-img"><img src="assets/projects/project-8/Frames/frame-01.webp" alt="Luxury Real Estate Community Series" style="object-position:50% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Inmobiliaria · Postproducción">Real Estate · Post-Production</span><span class="mh-title kin" data-k-en="Luxury Real Estate">Luxury Real Estate</span><span class="mh-sub" data-es="Serie de comunidades">Community Series</span></span></a></li>
+        <li><a class="mh-card" href="marvell.html"><span class="mh-img"><img src="assets/projects/project-2/Frames/frame-01.webp" alt="Marvell Club Hotel &amp; Apartments" style="object-position:40% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Producción para hostelería">Hospitality Brand Production</span><span class="mh-title kin" data-k-en="Marvell Club Hotel &amp; Apartments">Marvell Club Hotel &amp; Apartments</span></span></a></li>
         <li><a class="mh-card" href="zufaellige-begegnung.html"><span class="mh-img"><img src="assets/projects/project-4/Frames/frame-01.webp" alt="Zufällige Begegnung" style="object-position:22% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Producción de cortometraje">Short Film Production</span><span class="mh-title kin" data-k-en="Zufällige Begegnung">Zufällige Begegnung</span></span></a></li>
         <li><a class="mh-card" href="esparadis.html"><span class="mh-img"><img src="assets/projects/project-7/Frames/frame-01.webp" alt="Es Paradis" style="object-position:50% 50%" loading="lazy" decoding="async" width="800" height="800"/></span><span class="mh-meta"><span class="mh-cat" data-es="Contenido para redes sociales">Social Media Content</span><span class="mh-title kin" data-k-en="Es Paradis">Es Paradis</span></span></a></li>
       </ul>
