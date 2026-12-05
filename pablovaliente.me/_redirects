@@ -6,6 +6,10 @@
 /hospitality/marvell /marvell 301
 /real-estate/ / 301
 /real-estate / 301
-/impressum / 301
-/impressum.html / 301
-/impressum/ / 301
+/impressum /legal 301
+/impressum.html /legal 301
+/impressum/ /legal 301
+/aviso-legal /legal#aviso-legal 301
+/privacidad /legal#privacidad 301
+/privacy /legal#privacidad 301
+/cookies /legal#cookies 301

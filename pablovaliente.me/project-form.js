@@ -292,7 +292,7 @@
                { id: 'phone', type: 'tel', label: L('WhatsApp / phone (optional)', 'WhatsApp / teléfono (opcional)'), auto: 'tel' },
                { id: 'notes', type: 'textarea', label: L('Anything else? Links, references… (optional)', '¿Algo más? Enlaces, referencias… (opcional)') },
                { id: 'cur', type: 'currency', when: function (s) { return s.kind !== 'realestate' && hasEstimate(s); }, label: L('Currency for your estimate', 'Moneda de tu presupuesto') },
-               { id: 'privacy', type: 'check', req: true, label: L('I agree that my details are used only to answer this request.', 'Acepto que mis datos se usen solo para responder a esta solicitud.') }] },
+               { id: 'privacy', type: 'check', req: true, label: L('I have read the privacy policy.', 'He leído la política de privacidad.'), link: { en: ['I have read the ', 'privacy policy', '. Controller: Pablo Ramón Valiente González. Purpose: answering this request. Rights: access, rectification, erasure and others as explained in the policy.'], es: ['He leído la ', 'política de privacidad', '. Responsable: Pablo Ramón Valiente González. Finalidad: responder a esta solicitud. Derechos: acceso, rectificación, supresión y otros, según se indica en la política.'] } }] },
     { id: 'review', review: true, title: L('All good?', '¿Todo bien?'), help: L('Check your answers and send.', 'Revisa tus respuestas y envía.'), fields: [] }
   ];
   function is(t) { return function (s) { return s.type === t; }; }
@@ -538,7 +538,14 @@
     } else if (f.type === 'check') {
       var lab = el('label', 'pf-check'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = state[f.id] === true;
       cb.addEventListener('change', function () { state[f.id] = cb.checked; refresh(); });
-      lab.appendChild(cb); lab.appendChild(el('span', null, tr(f.label))); wrap.innerHTML = ''; wrap.appendChild(lab);
+      lab.appendChild(cb);
+      var lbl = el('span');
+      if (f.link) {
+        var parts = f.link[lang()] || f.link.en, a = el('a', null, parts[1]);
+        a.href = '/legal.html#privacidad'; a.target = '_blank'; a.rel = 'noopener';
+        lbl.appendChild(document.createTextNode(parts[0])); lbl.appendChild(a); lbl.appendChild(document.createTextNode(parts[2]));
+      } else lbl.textContent = tr(f.label);
+      lab.appendChild(lbl); wrap.innerHTML = ''; wrap.appendChild(lab);
     } else {
       var inp = el(f.type === 'textarea' ? 'textarea' : 'input', 'pf-input');
       if (f.type !== 'textarea') inp.type = f.type === 'text' ? 'text' : f.type;

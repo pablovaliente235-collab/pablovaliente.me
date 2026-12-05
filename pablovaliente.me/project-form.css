@@ -78,6 +78,7 @@ textarea.pf-input { resize: vertical; line-height: 1.5; font-size: 17px; }
 .pf-f-text .pf-label, .pf-f-email .pf-label, .pf-f-tel .pf-label, .pf-f-textarea .pf-label, .pf-f-date .pf-label { margin-bottom: 4px; }
 .pf-check { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; font-weight: 300; line-height: 1.6; opacity: 0.8; cursor: pointer; max-width: 560px; }
 .pf-check input { margin-top: 3px; width: 18px; height: 18px; accent-color: #282828; flex: none; }
+.pf-check a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* nav */
 .pf-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(40,40,40,0.12); }
