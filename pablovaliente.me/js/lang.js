@@ -271,3 +271,28 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   window.addEventListener('load', function () { apply(doc); toFrames(); });
 })();
+
+
+/* ── Download deterrent: no context menu / drag on images, video and background-image layers (text, links and form fields stay untouched) ── */
+(function () {
+  'use strict';
+  try {
+    var st = document.createElement('style');
+    st.textContent = 'img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+
+  var MEDIA = 'img, picture, video, svg image';
+  function isMedia(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('input, textarea, select, [contenteditable="true"]')) return false;
+    if (t.closest(MEDIA)) return true;
+    var el = t.closest('[class*="bg-layer"], [class*="hero"]');
+    if (!el) return false;
+    if (t.closest('a, button')) return false;
+    try { return window.getComputedStyle(el).backgroundImage !== 'none'; } catch (e) { return false; }
+  }
+  function block(e) { if (isMedia(e.target)) e.preventDefault(); }
+  document.addEventListener('contextmenu', block);
+  document.addEventListener('dragstart', block);
+})();
