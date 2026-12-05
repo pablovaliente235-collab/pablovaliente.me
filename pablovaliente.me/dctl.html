@@ -6,12 +6,12 @@
 <script>try{var t=sessionStorage.getItem('pv-tx');if(t&&Date.now()-parseInt(t,10)<8000){document.documentElement.classList.add('pv-entering');setTimeout(function(){document.documentElement.classList.remove('pv-entering')},1800)}}catch(e){}</script><style>html.pv-entering::before{content:"";position:fixed;inset:0;z-index:2147483000;background:#0C0C0B}</style><script src="/js/transition.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noai, noimageai"/>
-  <title data-es="PV Color Tools — Pablo Valiente | DCTLs gratuitos para DaVinci Resolve">PV Color Tools — Pablo Valiente | Free DCTLs for DaVinci Resolve</title>
-  <meta name="description" content="PV Master Grade Free Edition and PV DRT: two free DCTLs for DaVinci Resolve Studio by Pablo Valiente, colorist based in Spain, available worldwide." data-es-content="PV Master Grade Free Edition y PV DRT: dos DCTLs gratuitos para DaVinci Resolve Studio de Pablo Valiente, colorista con sede en España, disponible en todo el mundo."/>
+  <title data-es="PV Color Tools — Pablo Valiente | Herramientas de color gratuitas para DaVinci Resolve">PV Color Tools — Pablo Valiente | Free color tools for DaVinci Resolve</title>
+  <meta name="description" content="PV Master Grade Free (OFX plugin for macOS) and PV DRT (DCTL): two free color tools for DaVinci Resolve Studio by Pablo Valiente, colorist based in Spain, available worldwide." data-es-content="PV Master Grade Free (plugin OFX para macOS) y PV DRT (DCTL): dos herramientas de color gratuitas para DaVinci Resolve Studio de Pablo Valiente, colorista con sede en España, disponible en todo el mundo."/>
   <link rel="canonical" href="https://pablovaliente.me/dctl"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://pablovaliente.me/dctl"/>
-  <meta property="og:title" content="PV Color Tools — Pablo Valiente | Free DCTLs for DaVinci Resolve"/>
+  <meta property="og:title" content="PV Color Tools — Pablo Valiente | Free color tools for DaVinci Resolve"/>
   <meta property="og:image" content="https://pablovaliente.me/assets/dctl/master-grade-after-2.webp"/>
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"/>
@@ -121,6 +121,8 @@
     .drt-top .section-label { position: absolute; left: 0; bottom: 100%; margin-bottom: 6px; white-space: nowrap; }
     .drt-top .dctl-name { white-space: nowrap; font-size: 80px; line-height: 1; }
     .drt-layout .dctl-ui img { height: var(--h); width: auto; }
+    /* Master Grade Free: la captura del plugin es mas ancha que la del DCTL (1,18 frente a 0,72), asi que el alto comun se reduce para que todo quepa */
+    #pv-master-grade .drt-layout { --h: min(56vh, calc((100vw - 200px) / 2.963)); }
     .drt-card { position: relative; width: calc(var(--h) * 16 / 9); }
     .drt-arrows { position: absolute; top: 100%; left: 0; margin-top: 8px; display: flex; }
     .drt-arrow { background: none; border: none; cursor: pointer; color: #D6281F; width: 32px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -171,6 +173,7 @@
     @media (min-width: 769px) and (max-height: 640px) {
       .dctl-section { justify-content: flex-start; }
       .drt-layout { --h: min(44vh, calc((100vw - 160px) / 2.403)); }
+      #pv-master-grade .drt-layout { --h: min(44vh, calc((100vw - 200px) / 2.963)); }
     }
 
     /* ── MOBILE: natural page scroll, stacked layout ── */
@@ -292,11 +295,11 @@
       <div class="drt-layout">
         <div class="drt-top">
           <div>
-            <span class="section-label">DCTL · v1.0</span>
+            <span class="section-label">OFX · macOS · v2.0</span>
             <h2 class="dctl-name">PV Master Grade</h2>
           </div>
           <div>
-            <p class="dctl-desc"><span class="es">PV Master Grade reúne en un solo nodo los ajustes de un etalonaje: exposición, balance de blancos, contraste, saturación, densidad y split tone. Trabaja en luz lineal dentro de DaVinci Wide Gamut, así que cada control responde como la luz real.</span><span class="en">PV Master Grade brings the adjustments of a grade into a single node: exposure, white balance, contrast, saturation, density and split tone. It works in linear light within DaVinci Wide Gamut, so every control responds like real light.</span></p>
+            <p class="dctl-desc"><span class="es">PV Master Grade Free es el motor de color de PV Master Grade como plugin OFX gratuito para DaVinci Resolve Studio en macOS: exposición, balance de blancos, contraste, altas luces, saturación, densidad, Hue Grade de seis vectores, split tone, bleach bypass y sharpen. Trabaja en luz lineal dentro de DaVinci Wide Gamut, así que cada control responde como la luz real. No incluye Film System, halation ni grain, que son exclusivos del plugin completo. Incluye instalador y guía de instalación en PDF.</span><span class="en">PV Master Grade Free is the colour engine of PV Master Grade as a free OFX plugin for DaVinci Resolve Studio on macOS: exposure, white balance, contrast, highlights, saturation, density, a six-vector Hue Grade, split tone, bleach bypass and sharpen. It works in linear light within DaVinci Wide Gamut, so every control responds like real light. It does not include Film System, halation or grain, which are exclusive to the full plugin. Comes with an installer and a PDF installation guide.</span></p>
           </div>
         </div>
         <div class="drt-card">
@@ -306,9 +309,9 @@
           <span class="ba-handle"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Before / After">
         </div>
-          <a href="assets/dctl/PV-Master-Grade.zip" class="btn drt-dl" download><span class="es">Descargar</span><span class="en">Download</span></a>
+          <a href="assets/dctl/PV-Master-Grade-Free.zip" class="btn drt-dl" download><span class="es">Descargar</span><span class="en">Download</span></a>
         </div>
-        <div class="dctl-ui"><img src="assets/dctl/master-grade-ui.webp" alt="PV Master Grade interface in DaVinci Resolve" data-es-alt="Interfaz de PV Master Grade en DaVinci Resolve" loading="lazy"></div>
+        <div class="dctl-ui"><img src="assets/dctl/master-grade-free-ui.webp" alt="PV Master Grade Free plugin interface in DaVinci Resolve" data-es-alt="Interfaz del plugin PV Master Grade Free en DaVinci Resolve" loading="lazy"></div>
       </div>
     </section>
 
